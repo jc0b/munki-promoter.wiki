@@ -12,7 +12,7 @@ This wiki contains information about configuring munki-promoter, via both its co
 > This is due to `munki-promoter` not "knowing" how long an item has been in a catalog beyond its initial import date.
 > You can work around this by using one of the following provided [Command-line Arguments](Command-line-Arguments):
 > `--reset-edit-date`, `--set-unknown-edit-date`, `--days-before-current-catalog`
-> The smoothest option if you have static promotion rules is to use `--days-before-current-catalog`. If you know items existed for 7 days before they got to staging, this command can infer that items in staging have been "last edited" 7 days after creation.
+> The smoothest option if you have static promotion rules is to use `--days-before-current-catalog`. If you know items get promoted to staging 7 days after creation, this command can infer that items in staging have been "last edited" 7 days after creation.
 
 The *absolute minimum* amount of work required to run this script is as follows:
 * `python3 -m pip install -r requirements.txt`
