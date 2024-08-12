@@ -1,7 +1,7 @@
 ## Basic Configuration
 
 > [!NOTE]
-> This is the default configuration for munki-promoter if no configuration file is specified, and `config.yml` is not present in the working directory.
+> This is the default configuration for `munki-promoter` if no configuration file is specified, and `config.yml` is not present in the working directory.
 
 This configuration:
 * Moves items in the `autopkg` catalog to both the `autopkg` and `staging` catalogs after 7 days.
