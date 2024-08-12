@@ -7,6 +7,12 @@ This wiki contains information about configuring munki-promoter, via both its co
 > [!IMPORTANT]
 > Below assumes you have a Munki repo at `/Users/Shared/munki-repo`, which contains a valid `pkgsinfo` directory (at `/Users/Shared/munki-repo/pkgsinfo` ).
 
+> [!WARNING]
+> When running `munki-promoter` (versions 2.0 and later) for the first time, you will notice that the first run against your repo may attempt to promote things that shouldn't be eligible for promotion yet.
+> This is due to `munki-promoter` not "knowing" how long an item has been in a catalog beyond its initial import date.
+> You can work around this by using one of the following provided [Command-line Arguments](Command-line-Arguments):
+> `--reset-edit-date`, `--set-unknown-edit-date`, `--days-before-current-catalog`
+
 The *absolute minimum* amount of work required to run this script is as follows:
 * `python3 -m pip install -r requirements.txt`
 * `./munki-promoter.py`
