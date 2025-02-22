@@ -5,6 +5,8 @@ You can configure the behaviour of munki-promoter with a YAML-formatted configur
 |-----------|------|----------------|-------------|
 | `promotions` | dict | yes | A dictionary of promotions to run. |
 | `default_days_in_catalog` | int | no | The default number of days an item should be in a catalog, expressed as an integer. Will be used if unset in any of the promotions. |
+| `selection` | dict | no | A dictionary specifying items to be excluded or included from promotion. |
+
 
 ## `promotions`
 Promotions configure the promotion of software items from one set of catalogs, to another. Each promotion in the list is a dictionary. If the `promote_from` key is not set, the *name* of the promotion should match the source catalog for a promotion.
@@ -22,3 +24,19 @@ Use these for setting exemptions. Each top-level key (the *name* of each `custom
 | `promote_from` | list (of strings) | no | A list of catalogs to use to select items for promotion. Items must be in only the specified catalogs to be eligible for this promotion. If this key is omitted, the *name* of the promotion will be used as the source catalog. |
 | `promote_to` | list (of strings) | no | Specifies the list of catalogs that the item will be moved to at the end of a promotion. |
 | `days_in_catalog` | int | no | Specifies the number of days an item should be in a catalog, expressed as an integer. |
+
+## `selection`
+Using `selection`, you can build an allowlist/denylist of apps to update automatically. This is for if you want to only allow certain apps to be selected for promotion, or if you want to explicitly prevent apps from being promoted. 
+
+> [!WARNING]
+> When running `munki-promoter` (versions 2.0 and later) for the first time, you will notice that the first run against your repo may attempt to promote things that shouldn't be eligible for promotion yet.
+> This is due to `munki-promoter` not "knowing" how long an item has been in a catalog beyond its initial import date.
+> You can work around this by using one of the following provided [Command-line Arguments](Command-line-Arguments):
+> `--reset-edit-date`, `--set-unknown-edit-date`, `--days-before-current-catalog`
+> The smoothest option if you have static promotion rules is to use `--days-before-current-catalog`. If you know items get promoted to staging 7 days after creation, this command can infer that items in staging have been "last edited" 7 days after creation.
+> Please note that if you are using `selection`, the above command-line arguments will only affect Munki items that are captured as part of your `selection`. If you expand your `selection` in the future, the default behaviour will be exhibited again for newly-included items.
+
+| Key | Type | Required |  Description  |
+|-------|------|----------------|-------------|
+| `type` | string | yes | The type of selection you are making. Possible values are: `inclusion`, `exclusion`, or `all`. Setting to `inclusion` will mean that this setting specifies a list of apps to include in promotions. Setting to `exclusion` will mean that this setting specifies a list of apps to exclude from promotions. Setting the value to `all` represents the default behaviour, which is to promote all eligible items in the repository (according to your promotion rules). |
+| `items` | list | no | The list of Munki item `names` that you want to add to your selection. This key is not required: if omitted for the `exclusion` selection type, all items will be promoted (as with the `all` type). If omitted for the `inclusion` selection type, no items will be promoted. This key is redundant when used with the `all` selection type. |
