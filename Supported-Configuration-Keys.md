@@ -9,7 +9,7 @@ You can configure the behaviour of munki-promoter with a YAML-formatted configur
 
 
 ## `promotions`
-Promotions configure the promotion of software items from one set of catalogs, to another. Each promotion in the list is a dictionary. If the `promote_from` key is not set, the *name* of the promotion should match the source catalog for a promotion.
+Promotions configure the promotion of software items from one set of catalogs, to another. Each promotion is a dictionary. If the `promote_from` key is not set, the *name* of the promotion should match the source catalog for a promotion.
 |	Key	| Type | Required |  Description	|
 |-------|------|----------------|-------------|
 | `promote_from` | list (of strings) | no | A list of catalogs to use to select items for promotion. Items must be in only the specified catalogs to be eligible for this promotion. If this key is omitted, the *name* of the promotion will be used as the source catalog. |
