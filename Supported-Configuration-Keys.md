@@ -5,7 +5,7 @@ You can configure the behaviour of munki-promoter with a YAML-formatted configur
 |-----------|------|----------------|-------------|
 | `promotions` | dict | yes | A dictionary of promotions to run. |
 | `default_days_in_catalog` | int | no | The default number of days an item should be in a catalog, expressed as an integer. Will be used if unset in any of the promotions. |
-| `selections` | list | no | A list of selections each specifying items to be excluded or included from promotion. Applied iteratively; for a munki item to be promoted it must meet all inclusion selections and fail all exclusion selections.  |
+| `selections` | list | no | A list of selections each specifying items to be excluded or included from promotion. Applied iteratively; for a Munki item to be promoted it must meet all inclusion selections and fail all exclusion selections.  |
 
 
 ## `promotions`
