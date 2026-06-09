@@ -117,3 +117,78 @@ promotions:
     days_in_catalog: 7
 
 ```
+
+## Selections
+Selections can be used to create custom allowlists/denylists of apps to update automatically based on pkginfo keys in the Munki items.
+
+In the example below only Munki items where the `name` key is equivalent to "1Password" or "GoogleChrome" are auto promoted:
+```yaml
+---
+promotions:
+  autopkg:
+    promote_to:
+      - "autopkg"
+      - "staging"
+  staging:
+    promote_from:
+      - "autopkg"
+      - "staging"
+    promote_to:
+      - "production"
+default_days_in_catalog: 7
+selections:
+  - type: "inclusion"
+    key: "name"
+    values: 
+      - "1Password"
+      - "GoogleChrome"
+```
+
+This also works for pkgitem keys in the `_metadata`. In this example we exclude items `created_by` "test_builder" from auto promotion:
+```yaml
+---
+promotions:
+  autopkg:
+    promote_to:
+      - "autopkg"
+      - "staging"
+  staging:
+    promote_from:
+      - "autopkg"
+      - "staging"
+    promote_to:
+      - "production"
+default_days_in_catalog: 7
+selections:
+  - type: "exclusion"
+    key: "created_by"
+    values: 
+      - "test_builder"
+```
+
+Selections are applied iteratively one after another. For an item to be auto promoted it must meet all inclusion criteria and not meet all exclusion criteria. In this example we first exclude items `created_by` "test_builder" from auto promotion and also exclude specific items from auto promotion by name: 
+```yaml
+---
+promotions:
+  autopkg:
+    promote_to:
+      - "autopkg"
+      - "staging"
+  staging:
+    promote_from:
+      - "autopkg"
+      - "staging"
+    promote_to:
+      - "production"
+default_days_in_catalog: 7
+selections:
+  - type: "exclusion"
+    key: "created_by"
+    values: 
+      - "test_builder"
+  - type: "exclusion"
+    key: "name"
+    values: 
+      - "GoogleChrome"
+      - "1Password"
+```
