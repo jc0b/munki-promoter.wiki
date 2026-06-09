@@ -26,7 +26,7 @@ Use these for setting exemptions. Each top-level key (the *name* of each `custom
 | `days_in_catalog` | int | no | Specifies the number of days an item should be in a catalog, expressed as an integer. |
 
 ## `selections`
-Each `selection` functions as an allowlist/denylist of apps to update automatically. This is for if you want to only allow certain apps to be selected for promotion, or if you want to explicitly prevent apps from being promoted. 
+Each `selection` in the list is a dictionary, which functions as an allowlist/denylist of apps to update automatically. This is for if you want to only allow certain apps to be selected for promotion, or if you want to explicitly prevent apps from being promoted. 
 
 > [!WARNING]
 > When running `munki-promoter` (versions 2.0 and later) for the first time, you will notice that the first run against your repo may attempt to promote things that shouldn't be eligible for promotion yet.
@@ -36,14 +36,13 @@ Each `selection` functions as an allowlist/denylist of apps to update automatica
 > The smoothest option if you have static promotion rules is to use `--days-before-current-catalog`. If you know items get promoted to staging 7 days after creation, this command can infer that items in staging have been "last edited" 7 days after creation.
 > Please note that if you are using `selections`, the above command-line arguments will only affect Munki items that are captured as part of your `selections`. If you expand your `selections` in the future, the default behaviour will be exhibited again for newly-included items.
 
-Each `selection` in the list is a dictionary, described as follows:
 | Key | Type | Required |  Description  |
 |-------|------|----------------|-------------|
-| `type` | string | no | The type of selection you are making. Possible values are: `inclusion` or `exclusion`. Setting to `inclusion` will mean that this setting specifies a list of apps to include in promotions. Setting to `exclusion` will mean that this setting specifies a list of apps to exclude from promotions. Defaults to `inclusion`.|
-| `key` | string | no | The key in your Munki item you are comparing to. Must be a top level key in your Munki item or contained in the metadata. Defaults to `name`|
-| `values` | list | no | The list of Munki item values that you want to add to your selection. This key is not required: if omitted for the `exclusion` selection type, all items will be promoted. If omitted for the `inclusion` selection type, no items will be promoted.|
+| `type` | string | no | The type of selection you are making. Possible values are: `inclusion` or `exclusion`. Setting to `inclusion` will mean that this setting specifies a list of apps to include in promotions. Setting to `exclusion` will mean that this setting specifies a list of apps to exclude from promotions. Defaults to `inclusion`. |
+| `key` | string | no | The name of a pkginfo key in the Munki item you are evaluating. Must be a top level key in the Munki item, or contained in the `_metadata` dictionary. Defaults to `name`. |
+| `values` | list | no | The list of values for `key` that you want to use as selection criteria. This key is not required: if omitted for the `exclusion` selection type, all items will be promoted. If omitted for the `inclusion` selection type, no items will be promoted. |
 
-For example this selection promotes only Munki items where the `name` is 1Password or GoogleChrome:
+For example, this selection promotes only Munki items where the `name` key is equivalent to "1Password" or "GoogleChrome":
 ```
 type: "inclusion"
 key: "name"
@@ -51,7 +50,8 @@ values:
   - "1Password"
   - "GoogleChrome"
 ```
-And this selection promotes only Munki items that were not `created_by` test_builder:
+
+Additionally, this selection promotes only Munki items that were not `created_by` "test_builder":
 ```
 type: "exclusion"
 key: "created_by"
