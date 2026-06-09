@@ -121,7 +121,7 @@ promotions:
 ## Selections
 Selections can be used to create custom allowlists/denylists of apps to update automatically based on pkginfo keys in the Munki items.
 
-In the example below only Munki items where the `name` key is equivalent to "1Password" or "GoogleChrome" are auto promoted:
+In the example below, only Munki items where the `name` key is equivalent to "1Password" or "GoogleChrome" are auto-promoted:
 ```yaml
 ---
 promotions:
@@ -144,7 +144,7 @@ selections:
       - "GoogleChrome"
 ```
 
-This also works for pkgitem keys in the `_metadata`. In this example we exclude items `created_by` "test_builder" from auto promotion:
+This also works for pkginfo keys in the `_metadata` dictionary. In this example, we exclude items `created_by` "test_builder" from auto-promotion:
 ```yaml
 ---
 promotions:
@@ -166,7 +166,7 @@ selections:
       - "test_builder"
 ```
 
-Selections are applied iteratively one after another. For an item to be auto promoted it must meet all inclusion criteria and not meet all exclusion criteria. In this example we first exclude items `created_by` "test_builder" from auto promotion and also exclude specific items from auto promotion by name: 
+Selections are applied iteratively one after another. For an item to be auto-promoted, it must meet all inclusion criteria, and not meet all exclusion criteria. In this example, we first exclude items `created_by` "test_builder" from auto-promotion, and also exclude specific items from auto-promotion based on their value for `name`: 
 ```yaml
 ---
 promotions:
